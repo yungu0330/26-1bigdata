@@ -1,0 +1,46 @@
+# 욥기 발화자별 언어 특성 비교 분석
+
+## 1. 프로젝트 개요
+이 프로젝트는 욥기 직접 발화를 Job / Friends / Elihu / God 네 화자로 구분하여
+형태소 분석, 빈도 분석, 공기어 분석, 특징어 분석, 문장 임베딩, fastText 기반 키워드/문장 유사도 분석을 수행한다.
+
+## 2. 실행 환경
+- Python 3.10 이상 권장
+- Java 설치 필요 (KoNLPy/Okt 사용)
+- Python packages: pandas, numpy, scikit-learn, sentence-transformers, konlpy, matplotlib, networkx
+
+## 3. 설치
+pip install -r requirements.txt
+
+## 4. 데이터/모델 준비
+- data/job_raw_all.txt
+- data/job_skeleton.csv
+- data/job_text.csv
+- model/cc.ko.300.vec  (fastText 분석용)
+
+## 5. cc.ko.300.vec
+해당 파일은 깃허브의 파일 업로드 용량 제한으로 인해 레포에 포함되지 않음
+Korean fastText vector 파일을 다운로드 받아서 사용해야 함.
+
+## 6. 실행 순서
+python make_skeleton.py
+python check_skeleton.py
+python fill_job_text.py
+python main.py
+python job_analysis_refined.py
+python analyze_association.py
+python analyze_coocurrence.py
+python analyze_embedding.py
+python analyze_similarity.py
+python speaker_distinctive_words_analysis.py
+python word_embedding_fasttext_job.py
+python report_graphs_job.py
+
+## 7. 주요 출력
+- output/speaker_basic_stats.csv
+- output/top_nouns_by_speaker.csv
+- output/top_cooccurrence_by_speaker.csv
+- output/speaker_similarity_matrix_compare.csv
+- output/outputwordembedding/
+- output/speaker_distinctive_words/
+- output/graph/

@@ -1,0 +1,6 @@
+@"
+model/cc.ko.300.vec
+venv/
+__pycache__/
+*.pyc
+"@ | Set-Content .gitignore
